@@ -1,0 +1,108 @@
+    1  rm -f ~/.bash_history
+    2  nmcli connection show
+    3  sudo nmcli connection modify ens160 ipv4.addresses 192.168.1.100/24
+    4  sudo nmcli connection modify ens160 ipv4.gateway 192.168.1.1
+    5  sudo nmcli connection modify ens160 ipv4.dns 8.8.8.8
+    6  sudo nmcli connection modify ens160 ipv4.method manual
+    7  sudo nmcli connection down ens160
+    8  sudo nmcli connection up ens160
+    9  sudo hostnamectl set-hostname mephi-2026.domain.local
+   10  ip -br a
+   11  ip route
+   12  ping -c 4 8.8.8.8
+   13  ping -c 4 192.168.1.1
+   14  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+   15  ping -c 4 192.168.1.1 >> /tmp/network_check.txt
+   16  cat /tmp/network_check.txt
+   17  ip -br a
+   18  ip route
+   19  sudo dnf install -y nginx tcpdump libcap-ng-utils dnf-plugins-core policycoreutils-python-utils
+   20  cd /tmp
+   21  dnf download tcpdump
+   22  ls -l /tmp/tcpdump*.rpm
+   23  sudo rpm -Uvh /tmp/tcpdump*.rpm
+   24  which nginx
+   25  which tcpdump
+   26  getcap $(which tcpdump)
+   27  ls -l /tmp/tcpdump*.rpm
+   28  sudo parted -s /dev/nvme0n2 mklabel gpt
+   29  sudo parted -s /dev/nvme0n2 mkpart primary ext4 1MiB 100%
+   30  lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT
+   31  sudo mkfs.ext4 -L MEPHI_DATA /dev/nvme0n2p1
+   32  sudo mkdir -p /data/mephi-web
+   33  echo 'LABEL=MEPHI_DATA /data/mephi-web ext4 defaults 0 0' | sudo tee -a /etc/fstab
+   34  sudo mount -a
+   35  df -h /data/mephi-web
+   36  lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT
+   37  sudo mkfs.ext4 -L MEPHI_DATA /dev/nvme0n2p1
+   38  sudo mkdir -p /data/mephi-web
+   39  echo 'LABEL=MEPHI_DATA /data/mephi-web ext4 defaults 0 0' | sudo tee -a /etc/fstab
+   40  sudo mount -a
+   41  df -h /data/mephi-web
+   42  lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT
+   43  sudo systemctl enable --now nginx
+   44  systemctl status nginx --no-pager
+   45  journalctl -u nginx --since "5 minutes ago" > /tmp/nginx_recent_logs.txt
+   46  cat /tmp/nginx_recent_logs.txt
+   47  df -h /data/mephi-web
+   48  lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT
+   49  systemctl status nginx --no-pager
+   50  Ssudo groupadd mephi-devs
+   51  sudo groupadd mephi-devs
+   52  sudo useradd -m -G mephi-devs mephi-admin
+   53  echo 'mephi-admin:P@ssw0rd2026' | sudo chpasswd
+   54  sudo chown mephi-admin:mephi-devs /data/mephi-web
+   55  sudo chmod 2775 /data/mephi-web
+   56  stat /data/mephi-web
+   57  id mephi-admin
+   58  getent group mephi-devs
+   59  sudo semanage fcontext -a -t httpd_sys_content_t "/data/mephi-web(/.*)?"
+   60  sudo restorecon -Rv /data/mephi-web
+   61  ls -Zd /data/mephi-web
+   62  sudo chmod u-s /usr/bin/tcpdump
+   63  sudo setcap cap_net_raw,cap_net_admin+ep /usr/bin/tcpdump
+   64  getcap /usr/bin/tcpdump
+   65  sudo -u mephi-admin tcpdump --help > /tmp/tcpdump_help.txt
+   66  head -n 5 /tmp/tcpdump_help.txt
+   67  stat /data/mephi-web
+   68  id mephi-admin
+   69  ls -Zd /data/mephi-web
+   70  getcap /usr/bin/tcpdump
+   71  head -n 5 /tmp/tcpdump_help.txt
+   72  sudo sed -i 's/^#\\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
+   73  grep -q '^PermitRootLogin' /etc/ssh/sshd_config || echo 'PermitRootLogin no' | sudo tee -a /etc/ssh/sshd_config
+   74  sudo systemctl restart sshd
+   75  echo 'root' | sudo tee /etc/denied_users
+   76  echo 'auth required pam_listfile.so item=user sense=deny file=/etc/denied_users onerr=succeed' | sudo tee -a /etc/pam.d/login
+   77  echo 'auth required pam_listfile.so item=user sense=deny file=/etc/denied_users onerr=succeed' | sudo tee -a /etc/pam.d/sshd
+   78  tail -n 3 /etc/pam.d/login
+   79  tail -n 3 /etc/pam.d/sshd
+   80  sudo -u mephi-admin bash -c 'echo "Hello from Student: 2551157" > /data/mephi-web/index.html'
+   81  cat /data/mephi-web/index.html
+   82  grep -R "root " /etc/nginx/nginx.conf /etc/nginx/conf.d 2>/dev/null
+   83  sudo sed -i 's#root /usr/share/nginx/html;#root /data/mephi-web;#' /etc/nginx/nginx.conf
+   84  sudo nginx -t
+   85  sudo systemctl restart nginx
+   86  curl http://localhost
+   87  curl http://192.168.1.100
+   88  tail -n 3 /etc/pam.d/login
+   89  tail -n 3 /etc/pam.d/sshd
+   90  grep -R "root " /etc/nginx/nginx.conf /etc/nginx/conf.d 2>/dev/null
+   91  curl http://localhost
+   92  curl http://192.168.1.100
+   93  sudo firewall-cmd --permanent --add-service=http
+   94  sudo firewall-cmd --reload
+   95  sudo firewall-cmd --list-services
+   96  curl http://localhost
+   97  curl http://192.168.1.100
+   98  grep -R "root " /etc/nginx/nginx.conf /etc/nginx/conf.d /etc/nginx/default.d 2>/dev/null
+   99  sudo sed -i 's#root         /usr/share/nginx/html;#root         /data/mephi-web;#' /etc/nginx/nginx.conf
+  100  grep -n "root" /etc/nginx/nginx.conf
+  101  sudo nginx -t
+  102  sudo systemctl restart nginx
+  103  curl http://localhost
+  104  curl http://192.168.1.100
+  105  sudo firewall-cmd --permanent --add-service=http
+  106  sudo firewall-cmd --reload
+  107  sudo firewall-cmd --list-services
+  108  history > ~/project_history.txt

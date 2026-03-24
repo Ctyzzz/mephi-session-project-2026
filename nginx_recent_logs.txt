@@ -1,0 +1,14 @@
+мар 24 22:14:16 mephi-2026.domain.local systemd[1]: Stopping nginx.service - The nginx HTTP and reverse proxy server...
+мар 24 22:14:16 mephi-2026.domain.local systemd[1]: nginx.service: Deactivated successfully.
+мар 24 22:14:16 mephi-2026.domain.local systemd[1]: Stopped nginx.service - The nginx HTTP and reverse proxy server.
+мар 24 22:14:16 mephi-2026.domain.local systemd[1]: Starting nginx.service - The nginx HTTP and reverse proxy server...
+мар 24 22:14:16 mephi-2026.domain.local nginx[2875]: nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+мар 24 22:14:16 mephi-2026.domain.local nginx[2875]: nginx: configuration file /etc/nginx/nginx.conf test is successful
+мар 24 22:14:16 mephi-2026.domain.local systemd[1]: Started nginx.service - The nginx HTTP and reverse proxy server.
+мар 24 22:16:37 mephi-2026.domain.local systemd[1]: Stopping nginx.service - The nginx HTTP and reverse proxy server...
+мар 24 22:16:37 mephi-2026.domain.local systemd[1]: nginx.service: Deactivated successfully.
+мар 24 22:16:37 mephi-2026.domain.local systemd[1]: Stopped nginx.service - The nginx HTTP and reverse proxy server.
+мар 24 22:16:37 mephi-2026.domain.local systemd[1]: Starting nginx.service - The nginx HTTP and reverse proxy server...
+мар 24 22:16:37 mephi-2026.domain.local nginx[3120]: nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+мар 24 22:16:37 mephi-2026.domain.local nginx[3120]: nginx: configuration file /etc/nginx/nginx.conf test is successful
+мар 24 22:16:37 mephi-2026.domain.local systemd[1]: Started nginx.service - The nginx HTTP and reverse proxy server.
